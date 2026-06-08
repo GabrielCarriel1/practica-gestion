@@ -1,17 +1,18 @@
 
 
 # Importando Libreria mysql.connector para conectar Python con MySQL
+import os
 import mysql.connector
 
 
 def connectionBD():
     try:
-        # connection = mysql.connector.connect(
         connection = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            passwd="",
-            database="crud_python",
+            host=os.getenv("MYSQL_HOST", "db"),
+            port=int(os.getenv("MYSQL_PORT", "3306")),
+            user=os.getenv("MYSQL_USER", "root"),
+            passwd=os.getenv("MYSQL_PASSWORD", ""),
+            database=os.getenv("MYSQL_DATABASE", "crud_python"),
             charset='utf8mb4',
             collation='utf8mb4_unicode_ci',
             raise_on_warnings=True

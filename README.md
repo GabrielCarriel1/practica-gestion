@@ -77,6 +77,35 @@ Para ejecutar este proyecto, necesitas:
 
 ---
 
+## Ejecución con Docker
+
+Este proyecto incluye infraestructura como código para levantar la aplicación
+Flask y MySQL con Docker Compose.
+
+1. Abre Docker Desktop y verifica que el motor esté iniciado.
+
+2. Construye e inicia los contenedores:
+
+   ```bash
+   docker compose up --build
+   ```
+
+3. Accede a la aplicación:
+
+   - Panel web: [http://127.0.0.1:5600/](http://127.0.0.1:5600/)
+   - MySQL externo para herramientas locales: `127.0.0.1:3307`
+
+4. Usa las credenciales demo cargadas desde `my-app/BD/crud_python.sql`:
+
+   - Email: `demo@gmail.com`
+   - Clave: `123456`
+
+La base de datos se inicializa desde `my-app/BD/crud_python.sql` y persiste en
+el volumen Docker `mysql_data`, por lo que los datos se conservan al apagar y
+encender el entorno.
+
+---
+
 ## Expresiones de Gratitud 🎁
 
 - **Comenta:** Comparte este proyecto con otros desarrolladores 📢.

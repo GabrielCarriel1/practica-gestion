@@ -1,18 +1,28 @@
 {% extends 'public/base_cpanel.html' %}
-<!--Cambiando el title-->
-{% block title %}Crud con Python 🐍 | Lista de Empleados{% endblock %}
-<!--Inicio del block-->
+{% block title %}Crud con Python | Lista de Empleados{% endblock %}
 {% block body %}
 
-<div class="card" style="border-radius: 0px !important">
-  <div class="row justify-content-center mb-2">
-    <div class="col-md-12 mb-4">
-      <h3 class="text-center mt-5 mb-3">LISTA DE EMPLEADOS</h3>
-      <hr />
-    </div>
+<section class="page-header">
+  <div>
+    <span class="section-kicker">Talento humano</span>
+    <h2>Lista de empleados</h2>
+    <p>Consulta, actualiza o elimina registros del personal activo.</p>
+  </div>
+  <a href="{{ url_for('viewFormEmpleado') }}" class="btn btn-primary">
+    <i class="bi bi-person-plus"></i>
+    Nuevo empleado
+  </a>
+</section>
 
-    <div class="row justify-content-end">
-      <div class="col-md-6 mt-4 py-2">
+<div class="card dashboard-card">
+  <div class="card-body">
+    <div class="table-toolbar">
+      <div>
+        <h5 class="mb-1">Registros disponibles</h5>
+        <span class="text-muted">{{ empleados|length if empleados else 0 }} empleados encontrados</span>
+      </div>
+      <div class="search-box">
+        <i class="bi bi-search"></i>
         <input
           type="search"
           id="search"
@@ -22,74 +32,60 @@
       </div>
     </div>
 
-    <div class="row justify-content-center mb-2">
-      <div class="table-responsive text-nowrap table-hover">
-        <table
-          table-hover
-          id="tbl_empleados"
-          class="table table-striped table-bordered"
-          cellspacing="0"
-          width="100%">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Nombre</th>
-              <th>Apellido</th>
-              <th>Sexo</th>
-              <th>Salario</th>
-              <th>Acción</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for empleado in empleados %}
-            <tr id="empleado_{{ empleado.id_empleado }}">
-              <td>{{ loop.index }}</td>
-              <td>{{ empleado.nombre_empleado }}</td>
-              <td>{{ empleado.apellido_empleado }}</td>
-              <td>{{ empleado.sexo_empleado }}</td>
-              <td>
-                $ {{ '{:,.0f}'.format(empleado.salario_empleado).replace(',',
-                '.')}}
-              </td>
-              <td width="10px">
-                <a
-                  href="/detalles-empleado/{{ empleado.id_empleado }}"
-                  title="Ver envio"
-                  type="button"
-                  class="btn btn-info btn-sm"
-                  data-bs-toggle="tooltip"
-                  data-bs-offset="0,4"
-                  data-bs-placement="top"
-                  data-bs-html="true"
-                  title="<span>Ver detalles</span>">
-                  <i class="bi bi-eye"></i>
-                  Ver detalles
-                </a>
-                <a
-                  href="{{ url_for('viewEditarEmpleado', id = empleado.id_empleado) }}"
-                  class="btn btn-success btn-sm"
-                  tooltip="Actualizar Registro">
-                  <i class="bi bi-arrow-clockwise"></i>
-                  Actualizar
-                </a>
-                <a
-                  href="#"
-                  onclick="eliminarEmpleado('{{ empleado.id_empleado }}','{{ empleado.foto_empleado }}');"
-                  class="btn btn-danger btn-sm"
-                  data-bs-toggle="tooltip"
-                  data-bs-offset="0,4"
-                  data-bs-placement="top"
-                  data-bs-html="true"
-                  title="<span>Eliminar empleado {{ empleado.nombre_empleado }}</span>">
-                  <i class="bi bi-trash3"></i>
-                  Eliminar
-                </a>
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
+    <div class="table-responsive text-nowrap table-hover mt-4">
+      <table
+        id="tbl_empleados"
+        class="table table-striped align-middle"
+        cellspacing="0"
+        width="100%">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Sexo</th>
+            <th>Salario</th>
+            <th>Accion</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for empleado in empleados %}
+          <tr id="empleado_{{ empleado.id_empleado }}">
+            <td>{{ loop.index }}</td>
+            <td>{{ empleado.nombre_empleado }}</td>
+            <td>{{ empleado.apellido_empleado }}</td>
+            <td>
+              <span class="status-pill">{{ empleado.sexo_empleado }}</span>
+            </td>
+            <td>
+              $ {{ '{:,.0f}'.format(empleado.salario_empleado).replace(',', '.')}}
+            </td>
+            <td class="table-actions">
+              <a
+                href="/detalles-empleado/{{ empleado.id_empleado }}"
+                title="Ver detalles"
+                type="button"
+                class="btn btn-info btn-sm">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a
+                href="{{ url_for('viewEditarEmpleado', id = empleado.id_empleado) }}"
+                class="btn btn-success btn-sm"
+                title="Actualizar registro">
+                <i class="bi bi-arrow-clockwise"></i>
+              </a>
+              <a
+                href="#"
+                onclick="eliminarEmpleado('{{ empleado.id_empleado }}','{{ empleado.foto_empleado }}');"
+                class="btn btn-danger btn-sm"
+                title="Eliminar empleado {{ empleado.nombre_empleado }}">
+                <i class="bi bi-trash3"></i>
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
   </div>
 </div>

@@ -24,7 +24,66 @@
               {% include 'public/includes/messages.html' %}
               <!---->
               {% block body %}
-              <!--fin del bloque-->
+              <section class="welcome-hero">
+                <div>
+                  <span class="section-kicker">Panel principal</span>
+                  <h1>Bienvenido al sistema CRUD</h1>
+                  <p>
+                    Controla el registro de empleados, usuarios y reportes desde
+                    una interfaz lista para trabajar con Flask, MySQL y Docker.
+                  </p>
+                  <div class="welcome-actions">
+                    <a
+                      href="{{ url_for('viewFormEmpleado') }}"
+                      class="btn btn-primary">
+                      <i class="bi bi-person-plus"></i>
+                      Registrar empleado
+                    </a>
+                    <a href="/lista-de-empleados" class="btn btn-outline-primary">
+                      <i class="bi bi-table"></i>
+                      Ver empleados
+                    </a>
+                  </div>
+                </div>
+                <div class="welcome-summary">
+                  <div>
+                    <span>Entorno</span>
+                    <strong>Docker Compose</strong>
+                  </div>
+                  <div>
+                    <span>Base de datos</span>
+                    <strong>MySQL 8</strong>
+                  </div>
+                  <div>
+                    <span>Aplicacion</span>
+                    <strong>Flask</strong>
+                  </div>
+                </div>
+              </section>
+
+              <div class="row g-4 mt-1">
+                <div class="col-md-4">
+                  <div class="metric-card">
+                    <i class="bi bi-people"></i>
+                    <span>Empleados</span>
+                    <strong>CRUD completo</strong>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="metric-card">
+                    <i class="bi bi-file-earmark-spreadsheet"></i>
+                    <span>Reportes</span>
+                    <strong>Excel descargable</strong>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="metric-card">
+                    <i class="bi bi-database-check"></i>
+                    <span>Persistencia</span>
+                    <strong>Volumen MySQL</strong>
+                  </div>
+                </div>
+              </div>
               {% endblock %}
             </div>
 

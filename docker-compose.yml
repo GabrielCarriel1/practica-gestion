@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    container_name: crud_python_app
+    ports:
+      - "5600:5600"
+    environment:
+      FLASK_HOST: 0.0.0.0
+      FLASK_PORT: 5600
+      FLASK_DEBUG: 1
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DATABASE: crud_python
+    volumes:
+      - ./my-app/static/fotos_empleados:/app/static/fotos_empleados
+      - ./my-app/static/downloads-excel:/app/static/downloads-excel
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: crud_python_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: crud_python
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./my-app/BD/crud_python.sql:/docker-entrypoint-initdb.d/01_crud_python.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:

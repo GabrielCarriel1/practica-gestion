@@ -1,125 +1,126 @@
-# CRUD con Python 🐍 MySQL 📂 y un Dashboard Asombroso 🚀
+# Practica 2: CRUD con Python, MySQL y Docker
 
-Aprende a desarrollar un sistema **CRUD** utilizando **Python 🐍** y **MySQL 📂** mientras creas un impresionante panel de control interactivo. Este proyecto es ideal para quienes buscan gestionar datos de manera eficiente y construir aplicaciones dinámicas con una interfaz amigable.
+Proyecto base adaptado para la practica de **Gestion de Codigo Fuente y Gestion
+de Entornos**. Incluye una aplicacion Flask con operaciones CRUD, conexion a
+MySQL, rediseño visual de pantallas principales e infraestructura con Docker
+Compose.
 
-## Vista previa 🗃
+## Repositorio
 
-![Dashboard Login](https://raw.githubusercontent.com/urian121/imagenes-proyectos-github/master/Dashboard-python-login-urian-viera.png)
+[https://github.com/GabrielCarriel1/practica-gestion](https://github.com/GabrielCarriel1/practica-gestion)
 
-![Crear Usuario](https://raw.githubusercontent.com/urian121/imagenes-proyectos-github/master/dashboard-python-crear-user-urian-viera.png)
+## Vista previa
 
-![Recuperar Contraseña](https://raw.githubusercontent.com/urian121/imagenes-proyectos-github/master/dashboard-python-recuperar-clave-urian-viera.png)
+Guarda las capturas nuevas en la carpeta `docs/screenshots/` con estos nombres
+para que se muestren automaticamente en GitHub:
 
-![Panel Principal](https://raw.githubusercontent.com/urian121/imagenes-proyectos-github/master/dashborad-python-home-urian-viera.png)
+![Inicio de sesion](docs/screenshots/login.png)
 
-![Registrar Cliente](https://raw.githubusercontent.com/urian121/imagenes-proyectos-github/master/dashboard-python-registrar-cliente-urian-viera.png)
+![Pantalla de bienvenida](docs/screenshots/bienvenida.png)
 
-![Lista de Empleados](https://raw.githubusercontent.com/urian121/imagenes-proyectos-github/master/dashboard-python-lista-empleados-urian-viera.png)
+![Lista de empleados](docs/screenshots/lista-empleados.png)
 
-![Lista de Usuarios](https://raw.githubusercontent.com/urian121/imagenes-proyectos-github/master/dashboard-python-lista-usuarios-urian-viera.png)
+![Registro de empleados](docs/screenshots/registro-empleados.png)
 
-![Editar Perfil](https://raw.githubusercontent.com/urian121/imagenes-proyectos-github/master/dashboard-python-editar-perfil-urian-viera.png)
+## Cambios realizados
 
-![Reporte de Empleados](https://raw.githubusercontent.com/urian121/imagenes-proyectos-github/master/dashboard-python-reporte-empleados-urian-viera.png)
+- Rediseño de la pantalla de inicio de sesion.
+- Nueva pantalla de bienvenida para el panel principal.
+- Rediseño de la lista de empleados.
+- Rediseño del formulario de registro de empleados.
+- Conexion Python a MySQL configurable por variables de entorno.
+- Dockerfile para empaquetar la aplicacion Flask.
+- `docker-compose.yml` para levantar Flask y MySQL.
+- Persistencia de datos mediante volumen Docker.
+- Carga inicial de la base de datos desde `my-app/BD/crud_python.sql`.
 
----
+## Requerimientos
 
-## Requerimientos 📋
+- Docker Desktop.
+- Soporte de virtualizacion activo en BIOS/Windows.
+- Git.
 
-Para ejecutar este proyecto, necesitas:
+## Ejecucion con Docker
 
-- **Servidor Web:** Apache (o equivalente).
-- **Base de Datos:** MySQL 5 o superior.
-- **phpMyAdmin:** Opcional, para gestionar la base de datos.
-- **Entorno de desarrollo todo en uno:** XAMPP, WAMPP u otra alternativa.
+1. Abre Docker Desktop y espera a que el motor este iniciado.
 
----
-
-## Instrucciones para la descarga e instalación 🔧
-
-1. **Descarga el proyecto:** Clona este repositorio o descárgalo como archivo ZIP.
-
-   ```bash
-   git clone https://github.com/urian121/CRUD-COMPLETO-con-Python-MySQL-y-un-Dashboard.git
-   ```
-
-2. **Importa la base de datos:**
-   - Entra a phpMyAdmin (o cualquier gestor MySQL).
-   - Importa el archivo `crud_python.sql` incluido en el proyecto.
-
-3. **Configura la conexión:**
-   - Abre el archivo `conexionBD.py`.
-   - Actualiza los datos de conexión (host, usuario, contraseña, base de datos).
-
-4. **Crea un entorno virtual (opcional):**
+2. Entra a la carpeta del proyecto:
 
    ```bash
-   python -m venv env
-   source env/bin/activate       # En Linux/Mac
-   env\Scripts\activate         # En Windows
+   cd C:\Users\UNEMI-LR09\CRUD-COMPLETO-con-Python-MySQL-y-un-Dashboard
    ```
 
-5. **Instala las dependencias:**
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-6. **Ejecuta la aplicación:**
-
-   ```bash
-   python app.py
-   ```
-
-7. **Accede desde el navegador:**
-
-   - Ingresa a: [http://127.0.0.1:5600/](http://127.0.0.1:5600/)
-
----
-
-## Ejecución con Docker
-
-Este proyecto incluye infraestructura como código para levantar la aplicación
-Flask y MySQL con Docker Compose.
-
-1. Abre Docker Desktop y verifica que el motor esté iniciado.
-
-2. Construye e inicia los contenedores:
+3. Construye e inicia los contenedores:
 
    ```bash
    docker compose up --build
    ```
 
-3. Accede a la aplicación:
+4. Accede desde el navegador:
 
-   - Panel web: [http://127.0.0.1:5600/](http://127.0.0.1:5600/)
-   - MySQL externo para herramientas locales: `127.0.0.1:3307`
+   [http://127.0.0.1:5600/](http://127.0.0.1:5600/)
 
-4. Usa las credenciales demo cargadas desde `my-app/BD/crud_python.sql`:
+5. Credenciales de prueba:
 
-   - Email: `demo@gmail.com`
-   - Clave: `123456`
+   ```text
+   Email: demo@gmail.com
+   Clave: 123456
+   ```
 
-La base de datos se inicializa desde `my-app/BD/crud_python.sql` y persiste en
-el volumen Docker `mysql_data`, por lo que los datos se conservan al apagar y
-encender el entorno.
+## Base de datos
 
----
+El servicio MySQL se levanta con la base `crud_python`. El archivo
+`my-app/BD/crud_python.sql` se ejecuta automaticamente la primera vez que se
+crea el contenedor de base de datos.
 
-## Expresiones de Gratitud 🎁
+Datos de conexion dentro de Docker:
 
-- **Comenta:** Comparte este proyecto con otros desarrolladores 📢.
-- **Invita una cerveza o un café:** 🍺🍵 [Paypal](mailto:iamdeveloper86@gmail.com).
-- **Da crédito:** Agradece en tus redes sociales 😎.
+```text
+Host: db
+Puerto: 3306
+Usuario: root
+Clave: root
+Base de datos: crud_python
+```
 
-## Notas finales 🖐️
+Datos de conexion desde una herramienta local como MySQL Workbench:
 
-No olvides suscribirte y dejar tus comentarios. Este proyecto es una base que puedes mejorar y personalizar según tus necesidades.
+```text
+Host: 127.0.0.1
+Puerto: 3307
+Usuario: root
+Clave: root
+Base de datos: crud_python
+```
 
-🔹 **Autor:** Urian Viera
+## Persistencia
 
----
+La informacion de MySQL se conserva en el volumen Docker `mysql_data`. Por eso
+los registros no se pierden al detener y volver a iniciar el entorno.
 
-🔗 [Repositorio en GitHub](https://github.com/urian121/CRUD-COMPLETO-con-Python-MySQL-y-un-Dashboard)
+Para detener los contenedores:
 
-🔹 Si encuentras útil este proyecto, ¡dale una estrella en GitHub! 🌟
+```bash
+docker compose down
+```
+
+Para eliminar tambien el volumen de base de datos:
+
+```bash
+docker compose down -v
+```
+
+## Evidencias sugeridas para el informe
+
+- Captura de Docker Desktop con los contenedores activos.
+- Captura del comando `docker compose up --build`.
+- Captura de la pantalla de inicio de sesion.
+- Captura de la pantalla de bienvenida.
+- Captura de la lista de empleados.
+- Captura del formulario de registro de empleados.
+- Captura de MySQL con la base `crud_python` cargada.
+- Captura de una prueba de persistencia despues de apagar y levantar el entorno.
+
+## Autor
+
+Gabriel Carriel
